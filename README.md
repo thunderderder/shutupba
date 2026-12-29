@@ -1,19 +1,27 @@
-# 轻息 · Windows x64
+# 闭嘴吧 · Windows 标准版
 
-轻息通过摄像头观察唇缝大小，记录安静时张嘴的时长和占比。当前仓库保存 Windows 成品和随附依赖，原压缩包未提供源代码。
+[Windows 标准版](https://github.com/thunderderder/qingxi/tree/main) · [Windows 记录版](https://github.com/thunderderder/qingxi/tree/windows-events) · [Android 记录版](https://github.com/thunderderder/qingxi/tree/android)
 
-## 启动
+用普通电脑摄像头观察嘴唇是否持续张开，支持个人校准、托盘运行、可选提醒和每日统计。画面由本机处理，无需账号或网络。
 
-在 Windows 10 或 11 x64 上使用 .NET Framework 4.8。下载并解压整个仓库，进入「轻息」文件夹，保留同目录下的 DLL 和模型，双击「轻息.exe」。
+[下载本版 ZIP](https://github.com/thunderderder/qingxi/archive/refs/heads/main.zip) · [详细说明](闭嘴吧/使用说明.txt)
 
-打开摄像头后，按[使用说明](轻息/使用说明.txt)校准合唇和微张。默认只统计，提醒需要手动开启。隐藏预览后仍会使用摄像头，停止检测或退出程序才会关闭。
+解压整个 ZIP，在「闭嘴吧」目录中双击「闭嘴吧.exe」。请保留旁边的 DLL 和模型。适用于 Windows 10 / 11 x64，使用系统 .NET Framework 4.8。
 
-## 统计范围
+![闭嘴吧主界面](首页.png)
 
-程序根据嘴形变化估计说话时段。静默张嘴占比只反映嘴唇状态，无法测量口鼻气流、血氧或吞气量。
+## 使用
 
-按随附说明，设置和每日汇总分别保存在本机 %LOCALAPPDATA%\QingXi 下的 preferences.txt 和 daily.csv 中。仓库不含个人统计记录。
+选择摄像头，点「开始检测」。在日常坐姿下点「校准微张」，按提示自然合唇和微张各约 4 秒。首次使用默认仅统计，勾选「开启提醒」才会弹窗。隐藏预览和收起到托盘后仍会采集，停止或退出会释放相机。
 
-## 文件来源
+## 检测范围
 
-原文件「轻息-Windows-x64.zip」的 SHA-256 为 `da3ae2244bea2d4fd5726988fcc728d332299d41375cab72bbaf33d3dee70c22`。轻息文件夹内保留压缩包中的 9 个原始文件。组件版本见使用说明，随附 [MediaPipe 许可](轻息/MediaPipe-LICENSE.txt)和 [AForge 许可](轻息/AForge-LGPL.txt)。
+MediaPipe Face Landmarker 提供嘴角和内唇关键点。程序沿垂直于嘴角连线的方向测量三对内唇点（82/87、13/14、312/317）的间距，按 1∶2∶1 加权并除以嘴宽。静默张嘴占比根据有效时间计算，扣除嘴形反复变化的疑似说话时段。摄像头不能直接测量气流、血氧或吞气量。鼻塞时请勿勉强闭嘴。
+
+设置与每日统计沿用 %LOCALAPPDATA%\QingXi 目录，以便读取旧版记录。两个 Windows 版本互斥运行。个人记录、摄像头画面和本机设置不随代码分发。
+
+## 构建
+
+源代码在 src 目录。基于原 Windows 可执行文件用 ILSpy 还原的 C# 代码，重做了界面，保留了原模型、检测和统计逻辑。变量名、注释和项目配置无法完整还原。运行 `.\build.ps1` 可用系统 .NET Framework 的 C# 编译器重新生成 x64 程序。也可以用安装了 .NET Framework 4.8 开发包的 Visual Studio 打开 src/闭嘴吧.csproj。
+
+[MediaPipe Tasks](https://github.com/google-ai-edge/mediapipe) 0.10.32 和 [AForge.NET](https://github.com/andrewkirillov/AForge.NET) 2.2.5 的随附许可及模型来源见程序目录。

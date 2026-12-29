@@ -1,4 +1,9 @@
-/轻息/** -text
+* text=auto
+*.cs text eol=crlf
 *.md text eol=lf
-.gitattributes text eol=lf
-.gitignore text eol=lf
+*.exe binary
+*.dll binary
+*.task binary
+*.png binary
+*.ico binary
+*.txt -text

@@ -1,5 +1,13 @@
-daily.csv
+/轻息/
+/android/
+*.csv
 preferences.txt
 *.log
+*.tmp
+*.pdb
+Check.exe
+.vs/
+obj/
+bin/
 Thumbs.db
 Desktop.ini
