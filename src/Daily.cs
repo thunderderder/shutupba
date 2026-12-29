@@ -29,6 +29,7 @@ internal sealed class Daily
 	private bool wasOn;
 
 	private DateTime lastWall;
+	internal event Action<DateTime,long,bool,bool> Observed;
 
 	public IEnumerable<DateTime> Dates
 	{
@@ -143,6 +144,7 @@ internal sealed class Daily
 
 	private void AddSpan(DateTime start, long ms, bool on, bool open, bool still)
 	{
+		if(Observed!=null)Observed(start,ms,open,still);
 		while (ms > 0)
 		{
 			long num = Math.Min(ms, (long)Math.Ceiling((start.Date.AddDays(1.0) - start).TotalMilliseconds));

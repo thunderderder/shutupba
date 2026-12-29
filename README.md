@@ -1,10 +1,10 @@
-# 闭嘴吧 · Windows 标准版
+# 闭嘴吧 · Windows 记录版
 
 [Windows 标准版](https://github.com/thunderderder/qingxi/tree/main) · [Windows 记录版](https://github.com/thunderderder/qingxi/tree/windows-events) · [Android 记录版](https://github.com/thunderderder/qingxi/tree/android)
 
-用普通电脑摄像头观察嘴唇是否持续张开，支持个人校准、托盘运行、可选提醒和每日统计。画面由本机处理，无需账号或网络。
+用普通电脑摄像头观察嘴唇是否持续张开，支持个人校准、托盘运行、可选提醒和每日统计。画面由本机处理，无需账号或网络。本分支还可以随时手动记录嗳气并查看之前的静默张嘴占比。
 
-[下载本版 ZIP](https://github.com/thunderderder/qingxi/archive/refs/heads/main.zip) · [详细说明](闭嘴吧/使用说明.txt)
+[下载本版 ZIP](https://github.com/thunderderder/qingxi/archive/refs/heads/windows-events.zip) · [详细说明](闭嘴吧/使用说明.txt)
 
 解压整个 ZIP，在「闭嘴吧」目录中双击「闭嘴吧.exe」。请保留旁边的 DLL 和模型。适用于 Windows 10 / 11 x64，使用系统 .NET Framework 4.8。
 
@@ -13,6 +13,12 @@
 ## 使用
 
 选择摄像头，点「开始检测」。在日常坐姿下点「校准微张」，按提示自然合唇和微张各约 4 秒。首次使用默认仅统计，勾选「开启提醒」才会弹窗。隐藏预览和收起到托盘后仍会采集，停止或退出会释放相机。
+
+## 记录嗳气
+
+点橙色「记录嗳气」或右键托盘选择同名菜单。即使没有打开摄像头，也能留下时间。点击「嗳气记录」查看时间和之前 5、15、30 分钟各自的静默张嘴占比与实测静默时长，选中误点的记录可以删除。
+
+只在内存中保留本次运行近 30 分钟的静默时间段。每次点击时，将时间和三个区间的累计时长写入本机 %LOCALAPPDATA%\QingXi\events.csv。重启后历史事件仍保留，新事件的统计只覆盖本次运行。没有静默数据的时段不显示百分比。
 
 ## 检测范围
 

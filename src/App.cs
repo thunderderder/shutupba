@@ -38,6 +38,10 @@ internal sealed class App : Surface
 	private readonly CheckBox reminders;
 
 	private readonly Daily daily;
+	private readonly EventDiary events;
+	private readonly Button logEvent;
+	private EventHistory eventHistory;
+	private DateTime loggedUntil;
 
 	private readonly Label today;
 
@@ -99,6 +103,8 @@ internal sealed class App : Surface
 		App app = this;
 		previewOnly = preview;
 		daily = new Daily(preview ? null : Path.Combine(Path.GetDirectoryName(settings), "daily.csv"));
+		events = new EventDiary(preview ? null : Path.Combine(Path.GetDirectoryName(settings), "events.csv"));
+		daily.Observed += events.Observe;
 		Text = "闭嘴吧  ·  张嘴提醒";
 		base.FormBorderStyle = FormBorderStyle.FixedSingle;
 		base.MaximizeBox = false;
@@ -194,11 +200,19 @@ internal sealed class App : Surface
 			Pop(true);
 		});
 		hint = Caption(panel3, "微张没反应就调低触发值，闭嘴误报就调高。", 15, 119, 373, 26, 13, Surface.Muted);
-		toggle = Btn(this, "开始检测", 22, 433, 257, 47, true, Toggle);
-		Btn(this, "收起到托盘", 289, 433, 133, 47, false, ToTray);
+		toggle = Btn(this, "开始检测", 22, 433, 140, 47, true, Toggle);
+		logEvent = Btn(this, "＋  记录嗳气", 170, 433, 143, 47, true, RecordEvent);
+		logEvent.BackColor = Design.Coral;
+		logEvent.ForeColor = Surface.Ink;
+		Btn(this, "收起到托盘", 321, 433, 101, 47, false, ToTray);
 		today = Caption(this, "", 23, 487, 290, 54, 13, Surface.Ink);
 		Btn(this, "统计对比", 314, 494, 108, 38, false, ShowHistory);
+		Btn(this, "嗳气记录", 217, 494, 90, 38, false, ShowEvents);
+		today.Width = D(192);
 		ContextMenuStrip menu = new ContextMenuStrip();
+		menu.Items.Add("记录嗳气", null, delegate { RecordEvent(); });
+		menu.Items.Add("嗳气记录", null, delegate { ShowEvents(); });
+		menu.Items.Add(new ToolStripSeparator());
 		menu.Items.Add("打开闭嘴吧", null, delegate
 		{
 			Restore();
@@ -341,6 +355,7 @@ internal sealed class App : Surface
 		};
 		base.FormClosed += delegate
 		{
+			if(eventHistory!=null)eventHistory.Close();
 			app.tick.Dispose();
 			app.daily.Save();
 			app.SavePrefs();
@@ -364,7 +379,33 @@ internal sealed class App : Surface
 		DateTime dateTime = DateTime.Today;
 		Totals totals = daily.Sum(dateTime, dateTime);
 		today.ForeColor = ((daily.Warning == null) ? Surface.Ink : Surface.Amber);
-		today.Text = daily.Warning ?? ("今日静默张嘴占比 " + totals.QuietPercent + "    原始 " + totals.Percent + Environment.NewLine + (reminders.Checked ? "提醒已开" : "只统计") + "    有效 " + Totals.Duration(totals.Valid) + "    提醒 " + totals.Alerts + " 次");
+		today.Text = daily.Warning ?? ("今日静默张嘴 " + totals.QuietPercent + Environment.NewLine + "嗳气 " + events.Today + " 次    有效 " + Totals.Duration(totals.Valid));
+		if(DateTime.Now >= loggedUntil)logEvent.Text = "＋  记录嗳气";
+	}
+
+	private void RecordEvent()
+	{
+		try {
+			DateTime now=DateTime.Now;
+			events.Record(now);
+			loggedUntil=now.AddSeconds(2);
+			logEvent.Text="已记 "+now.ToString("HH:mm:ss");
+			if(eventHistory!=null)eventHistory.Reload();
+			RefreshToday();
+		} catch(Exception) {
+			MessageBox.Show("记录未保存，请检查本机记录文件和写入权限。","闭嘴吧");
+		}
+	}
+
+	private void ShowEvents()
+	{
+		if(eventHistory==null){
+			eventHistory=new EventHistory(events);
+			eventHistory.FormClosed+=delegate {eventHistory=null;};
+			eventHistory.Show();
+		}
+		eventHistory.WindowState=FormWindowState.Normal;
+		eventHistory.Activate();
 	}
 
 	private void ShowHistory()
