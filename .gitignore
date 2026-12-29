@@ -1,5 +1,9 @@
-daily.csv
-preferences.txt
-*.log
-Thumbs.db
-Desktop.ini
+.gradle/
+.idea/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.csv
+*.db*

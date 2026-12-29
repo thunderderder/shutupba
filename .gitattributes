@@ -1,4 +1,7 @@
-/轻息/** -text
-*.md text eol=lf
-.gitattributes text eol=lf
-.gitignore text eol=lf
+* text=auto
+*.jar binary
+*.task binary
+*.apk binary
+*.png binary
+gradlew text eol=lf
+*.bat text eol=crlf
