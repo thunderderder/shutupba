@@ -191,7 +191,6 @@ internal sealed class Camera : IDisposable
 						{
 							Time = num,
 							Gap = gap,
-							Width = detector.MouthWidth,
 							Issue = issue,
 							Lip = detector.Lip
 						}, e.Frame);
