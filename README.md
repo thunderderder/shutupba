@@ -23,9 +23,9 @@
 
 | 版本 | 适合的场景 | 下载 | 源码 |
 | --- | --- | --- | --- |
-| Windows 标准版 | 日常办公，想看统计或收到提醒 | [下载 ZIP](https://github.com/thunderderder/qingxi/archive/refs/heads/main.zip) | [C#](https://github.com/thunderderder/qingxi/tree/main/src) |
-| Windows 记录版 | 在电脑上顺手记录嗳气 | [下载 ZIP](https://github.com/thunderderder/qingxi/archive/refs/heads/windows-events.zip) | [C#](https://github.com/thunderderder/qingxi/tree/windows-events/src) |
-| Android 记录版 | 用手机后台检测，手动记录嗳气 | [下载 APK](https://github.com/thunderderder/qingxi/raw/refs/heads/android/downloads/Bizuiba-1.0.apk) | [Java](https://github.com/thunderderder/qingxi/tree/android/app/src/main/java/top/thunderder/bizuiba) |
+| Windows 标准版 | 日常办公，想看统计或收到提醒 | [下载 ZIP](https://github.com/thunderderder/shutupba/archive/refs/heads/main.zip) | [C#](https://github.com/thunderderder/shutupba/tree/main/src) |
+| Windows 记录版 | 在电脑上顺手记录嗳气 | [下载 ZIP](https://github.com/thunderderder/shutupba/archive/refs/heads/windows-events.zip) | [C#](https://github.com/thunderderder/shutupba/tree/windows-events/src) |
+| Android 记录版 | 用手机后台检测，手动记录嗳气 | [下载 APK](https://github.com/thunderderder/shutupba/raw/refs/heads/android/downloads/Bizuiba-1.0.apk) | [Java](https://github.com/thunderderder/shutupba/tree/android/app/src/main/java/top/thunderder/bizuiba) |
 
 ## Android 记录版怎么用
 
