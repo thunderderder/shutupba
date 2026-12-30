@@ -98,7 +98,7 @@ internal sealed class App : Surface
 
 	private bool slowStop;
 
-	public App(bool preview = false)
+	public App(bool preview = false, string testClosePath = null)
 	{
 		App app = this;
 		previewOnly = preview;
@@ -236,8 +236,17 @@ internal sealed class App : Surface
 				Restore();
 			}
 		});
+		menu.Items.Add(new ToolStripSeparator());
+		ClosePreference closePreference = null;
+		if (!preview || testClosePath != null)
+		{
+			string closePath = preview ? testClosePath : Path.Combine(Path.GetDirectoryName(settings), "close-action.txt");
+			closePreference = new ClosePreference(closePath, menu);
+		}
 		menu.Items.Add("退出", null, delegate
 		{
+			// An explicit tray exit must always work, even if the X hides the window.
+			quitting = true;
 			Close();
 		});
 		tray = new NotifyIcon
@@ -339,6 +348,16 @@ internal sealed class App : Surface
 		};
 		base.FormClosing += delegate(object s, FormClosingEventArgs e)
 		{
+			if (e.CloseReason == CloseReason.UserClosing && !quitting && closePreference != null)
+			{
+				CloseAction choice = closePreference.Resolve(this, camera != null && !stopping);
+				if (choice != CloseAction.Exit)
+				{
+					e.Cancel = true;
+					if (choice == CloseAction.Tray) ToTray();
+					return;
+				}
+			}
 			if (camera != null)
 			{
 				e.Cancel = true;
