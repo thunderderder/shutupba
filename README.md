@@ -73,7 +73,7 @@ Windows 版在本机 CPU 上分析画面。隐藏预览后，嘴唇平稳时约�
 
 [查看 C# 源码](src/) · [唇缝测量](src/Detector.cs) · [提醒判断](src/Reminder.cs) · [每日统计](src/Daily.cs)
 
-Windows 版用 ILSpy 从原程序还原 C# 代码，再重新设计界面。原有变量名、注释和项目配置未必能完整恢复。在项目根目录运行 `.\build.ps1`，或用安装了 .NET Framework 4.8 开发包的 Visual Studio 打开 [闭嘴吧.csproj](src/闭嘴吧.csproj)。
+要自行编译，请在项目根目录运行 `.\build.ps1`，或用安装了 .NET Framework 4.8 开发包的 Visual Studio 打开 [闭嘴吧.csproj](src/闭嘴吧.csproj)。
 
 闭嘴吧的自有源码采用 [MIT 许可证](LICENSE)。第三方库和模型沿用各自的许可，包括 [MediaPipe Tasks 0.10.32](闭嘴吧/MediaPipe-LICENSE.txt)、[AForge.NET 2.2.5](闭嘴吧/AForge-LGPL.txt) 和 [Face Landmarker 模型](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task)。
 
