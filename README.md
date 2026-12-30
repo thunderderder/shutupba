@@ -21,11 +21,13 @@
 
 ## 选一个版本
 
+直接下载下表中的文件即可。Windows 版请完整解压后运行，Android 版在手机上打开 APK 安装。[查看 v1.0.0 发布说明](https://github.com/thunderderder/shutupba/releases/tag/v1.0.0)
+
 | 版本 | 适合的场景 | 下载 | 源码 |
 | --- | --- | --- | --- |
-| Windows 标准版 | 日常办公，想看统计或收到提醒 | [下载 ZIP](https://github.com/thunderderder/shutupba/archive/refs/heads/main.zip) | [C#](https://github.com/thunderderder/shutupba/tree/main/src) |
-| Windows 记录版 | 在电脑上顺手记录嗳气 | [下载 ZIP](https://github.com/thunderderder/shutupba/archive/refs/heads/windows-events.zip) | [C#](https://github.com/thunderderder/shutupba/tree/windows-events/src) |
-| Android 记录版 | 用手机后台检测，手动记录嗳气 | [下载 APK](https://github.com/thunderderder/shutupba/raw/refs/heads/android/downloads/Bizuiba-1.0.apk) | [Java](https://github.com/thunderderder/shutupba/tree/android/app/src/main/java/top/thunderder/bizuiba) |
+| Windows 标准版 | 日常办公，想看统计或收到提醒 | [下载便携 ZIP](https://github.com/thunderderder/shutupba/releases/download/v1.0.0/Shutupba-Windows-x64.zip) | [C#](https://github.com/thunderderder/shutupba/tree/main/src) |
+| Windows 记录版 | 在电脑上顺手记录嗳气 | [下载便携 ZIP](https://github.com/thunderderder/shutupba/releases/download/v1.0.0/Shutupba-Windows-Events-x64.zip) | [C#](https://github.com/thunderderder/shutupba/tree/windows-events/src) |
+| Android 记录版 | 用手机后台检测，手动记录嗳气 | [下载 APK](https://github.com/thunderderder/shutupba/releases/download/v1.0.0/Shutupba-Android.apk) | [Java](https://github.com/thunderderder/shutupba/tree/android/app/src/main/java/top/thunderder/bizuiba) |
 
 ## Android 记录版怎么用
 
