@@ -76,7 +76,7 @@ Google 的 [MediaPipe Face Landmarker](https://developers.google.com/edge/mediap
 
 闭嘴吧的自有源码采用 [MIT 许可证](LICENSE)。第三方库和模型沿用各自的许可。
 
-[MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) 0.10.32，随附 [Apache 2.0 许可](app/src/main/assets/MediaPipe-LICENSE.txt)。[Face Landmarker float16 v1](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) 来源为原始 Windows 压缩包，SHA-256 为 `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`。
+[MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) 0.10.32，随附 [Apache 2.0 许可](app/src/main/assets/MediaPipe-LICENSE.txt)。[Face Landmarker float16 v1](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) 的 SHA-256 为 `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`。
 
 ## 构建和测试
 
