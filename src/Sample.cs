@@ -7,8 +7,6 @@ internal sealed class Sample : IDisposable
 
 	public double Gap;
 
-	public double Width;
-
 	public string Issue;
 
 	public PointF[] Lip;

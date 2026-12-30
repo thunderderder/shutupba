@@ -81,8 +81,6 @@ internal sealed class Detector : IDisposable
 		308, 324, 318, 402, 317, 14, 87, 178, 88, 95
 	};
 
-	public double MouthWidth { get; private set; }
-
 	public PointF[] Lip { get; private set; }
 
 	[DllImport("libmediapipe.dll")]
@@ -162,7 +160,6 @@ internal sealed class Detector : IDisposable
 	public double Measure(Bitmap frame, out string issue)
 	{
 		Lip = null;
-		MouthWidth = 0.0;
 		int w = frame.Width;
 		int h = frame.Height;
 		if (w > 720 || h > 720)
@@ -239,7 +236,6 @@ internal sealed class Detector : IDisposable
 					{
 						return double.NaN;
 					}
-					MouthWidth = 100.0 * Math.Sqrt(width2 / num2);
 					PointF[] array = Array.ConvertAll(inner, delegate(int arg)
 					{
 						PointF pointF6 = p(arg);

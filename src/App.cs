@@ -494,7 +494,7 @@ internal sealed class App : Surface
 			}
 		}
 		bool flag = tune != null;
-		OnSample(sample.Time, sample.Gap, sample.Width, sample.Issue);
+		OnSample(sample.Time, sample.Gap, sample.Issue);
 		if (!flag)
 		{
 			sample.Gap = gate.Gap;
@@ -513,10 +513,10 @@ internal sealed class App : Surface
 		}
 		else if (tune == null)
 		{
-			label = (gate.Moving ? "嘴形反复变化" : ((flag2 || sample.Gap >= (double)threshold.Value) ? "嘴唇张开" : "低于触发值"));
+			label = (gate.Moving ? "疑似说话" : ((flag2 || sample.Gap >= (double)threshold.Value) ? "嘴唇张开" : "低于触发值"));
 			if (flag2 && reminders.Checked)
 			{
-				line = ((gate.Seconds >= (double)hold.Value) ? "正在确认张嘴状态" : ("保持稳定，约 " + Math.Ceiling((double)hold.Value - gate.Seconds) + " 秒后提醒"));
+				line = ((gate.Seconds >= (double)hold.Value) ? "正在确认张嘴状态" : ("继续张嘴约  " + Math.Ceiling((double)hold.Value - gate.Seconds) + " 秒后提醒"));
 			}
 		}
 		video.Display(sample, label, line, (flag2 && reminders.Checked) ? Math.Min(1.0, gate.Seconds / (double)hold.Value) : 0.0, flag2 || sample.Gap >= (double)threshold.Value);
@@ -783,13 +783,13 @@ internal sealed class App : Surface
 		marker.Left = D(18 + (int)(threshold.Value * 364m / 15m));
 	}
 
-	private void OnSample(double t, double gap, double width, string issue)
+	private void OnSample(double t, double gap, string issue)
 	{
 		bool flag = !double.IsNaN(gap);
 		bool flag2 = false;
 		if (tune == null)
 		{
-			flag2 = gate.Sample(t, gap, width, (double)threshold.Value, (int)hold.Value, (int)cool.Value);
+			flag2 = gate.Sample(t, gap, (double)threshold.Value, (int)hold.Value, (int)cool.Value);
 			gap = gate.Gap;
 		}
 		DrawGauge(flag ? gap : 0.0);
@@ -835,7 +835,7 @@ internal sealed class App : Surface
 		}
 		else if (!flag3)
 		{
-			status.Text = (gate.Moving ? "嘴形反复变化" : (flag4 ? "嘴唇张开" : "检测中"));
+			status.Text = (gate.Moving ? "疑似说话" : (flag4 ? "嘴唇张开" : "检测中"));
 			detail.Text = "只统计模式，不弹窗、不响铃";
 		}
 		else if (gate.Remaining > 0)
@@ -845,13 +845,13 @@ internal sealed class App : Surface
 		}
 		else if (gate.Moving)
 		{
-			status.Text = "嘴形反复变化";
-			detail.Text = "检测到反复开合或收拢，暂缓提醒";
+			status.Text = "疑似说话";
+			detail.Text = "嘴唇反复接近合拢又张开，暂缓提醒";
 		}
 		else if (gate.Fast)
 		{
 			status.Text = "嘴唇张开";
-			detail.Text = "已持续 " + gate.Seconds.ToString("F1") + " 秒，稳定满 " + hold.Value + " 秒后提醒";
+			detail.Text = "已持续 " + gate.Seconds.ToString("F1") + " 秒，满 " + hold.Value + " 秒后提醒";
 		}
 		else
 		{

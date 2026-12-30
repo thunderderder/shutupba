@@ -9,8 +9,6 @@ internal sealed class Reminder
 		public double Time;
 
 		public double Gap;
-
-		public double Width;
 	}
 
 	private readonly Queue<SamplePoint> recent = new Queue<SamplePoint>();
@@ -83,55 +81,30 @@ internal sealed class Reminder
 		Gap = double.NaN;
 	}
 
-	private static bool Swings(double[] values, double amplitude, int required)
+	// Only a return to near closure counts as closing. Fluctuations in
+	// the open range or changes in mouth width alone are not speech.
+	private void DetectRepeatedClosures(double threshold)
 	{
-		double[] array = values.OrderBy((double v) => v).ToArray();
-		int num = Math.Max(1, values.Length / 8);
-		if (array[array.Length - 1 - num] - array[num] < amplitude)
+		double closedLimit = Math.Min(2.5, threshold * 0.8);
+		double openLimit = Math.Max(threshold + 1.0, closedLimit + 3.0);
+		int side = 0, transitions = 0;
+		double lastSwitch = -1.0;
+		foreach (SamplePoint point in recent)
 		{
-			return false;
-		}
-		double num2 = values[0];
-		double num3 = num2;
-		int num4 = 0;
-		int num5 = 0;
-		foreach (double num7 in values)
-		{
-			num2 = Math.Max(num2, num7);
-			num3 = Math.Min(num3, num7);
-			if (num4 <= 0 && num7 - num3 >= amplitude)
+			int next = point.Gap <= closedLimit ? -1 : (point.Gap >= openLimit ? 1 : 0);
+			if (next == 0 || next == side) continue;
+			if (side != 0)
 			{
-				num4 = 1;
-				num2 = num7;
-				num5++;
+				transitions++;
+				lastSwitch = point.Time;
 			}
-			else if (num4 >= 0 && num2 - num7 >= amplitude)
-			{
-				num4 = -1;
-				num3 = num7;
-				num5++;
-			}
+			side = next;
 		}
-		return num5 >= required;
+		// Do not extend the pause just because old movements are still in the window.
+		if (transitions >= 4) quietAfter = lastSwitch + 0.65;
 	}
 
-	private bool RepeatedMotion(double time)
-	{
-		IGrouping<int, SamplePoint>[] array = (from x in recent
-			group x by (int)((time - x.Time) / 0.135)).ToArray();
-		if (array.Length < 5 || time - recent.Peek().Time < 0.58)
-		{
-			return false;
-		}
-		double[] array2 = array.Select((IGrouping<int, SamplePoint> b) => b.Average((SamplePoint p) => p.Gap)).ToArray();
-		if (!Swings(array2, Math.Max(3.5, array2.Average() * 0.23), 3))
-		{
-			return Swings(array.Select((IGrouping<int, SamplePoint> b) => b.Average((SamplePoint p) => p.Width)).ToArray(), 7.0, 4);
-		}
-		return true;
-	}
-
-	public bool Sample(double time, double gap, double width, double threshold, int hold, int cooldown)
+	public bool Sample(double time, double gap, double threshold, int hold, int cooldown)
 	{
 		if (double.IsNaN(gap) || time < previous || time - previous > (Fast ? 0.65 : 1.8))
 		{
@@ -149,8 +122,7 @@ internal sealed class Reminder
 		recent.Enqueue(new SamplePoint
 		{
 			Time = time,
-			Gap = gap,
-			Width = width
+			Gap = gap
 		});
 		double[] array = (from x in recent
 			where time - x.Time <= 0.42
@@ -158,10 +130,7 @@ internal sealed class Reminder
 			orderby x
 			select x).ToArray();
 		Gap = ((array.Length < 3) ? array.Average() : array.Skip(1).Take(array.Length - 2).Average());
-		if (RepeatedMotion(time))
-		{
-			quietAfter = time + 0.65;
-		}
+		DetectRepeatedClosures(threshold);
 		if (time < nextAlert)
 		{
 			first = (below = -1.0);
