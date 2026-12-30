@@ -21,13 +21,13 @@
 
 ## 选一个版本
 
-直接下载下表中的文件即可。Windows 版请完整解压后运行，Android 版在手机上打开 APK 安装。[查看 v1.0.0 发布说明](https://github.com/thunderderder/shutupba/releases/tag/v1.0.0)
+直接下载下表中的文件即可。Windows 版请完整解压后运行，Android 版在手机上打开 APK 安装。[查看 v1.0.1 发布说明](https://github.com/thunderderder/shutupba/releases/tag/v1.0.1)
 
 | 版本 | 适合的场景 | 下载 | 源码 |
 | --- | --- | --- | --- |
-| Windows 标准版 | 日常办公，想看统计或收到提醒 | [下载便携 ZIP](https://github.com/thunderderder/shutupba/releases/download/v1.0.0/Shutupba-Windows-x64.zip) | [C#](https://github.com/thunderderder/shutupba/tree/main/src) |
-| Windows 记录版 | 在电脑上顺手记录嗳气 | [下载便携 ZIP](https://github.com/thunderderder/shutupba/releases/download/v1.0.0/Shutupba-Windows-Events-x64.zip) | [C#](https://github.com/thunderderder/shutupba/tree/windows-events/src) |
-| Android 记录版 | 用手机后台检测，手动记录嗳气 | [下载 APK](https://github.com/thunderderder/shutupba/releases/download/v1.0.0/Shutupba-Android.apk) | [Java](https://github.com/thunderderder/shutupba/tree/android/app/src/main/java/top/thunderder/bizuiba) |
+| Windows 标准版 | 日常办公，想看统计或收到提醒 | [下载便携 ZIP](https://github.com/thunderderder/shutupba/releases/download/v1.0.1/Shutupba-Windows-x64.zip) | [C#](https://github.com/thunderderder/shutupba/tree/main/src) |
+| Windows 记录版 | 在电脑上顺手记录嗳气 | [下载便携 ZIP](https://github.com/thunderderder/shutupba/releases/download/v1.0.1/Shutupba-Windows-Events-x64.zip) | [C#](https://github.com/thunderderder/shutupba/tree/windows-events/src) |
+| Android 记录版 | 用手机后台检测，手动记录嗳气 | [下载 APK](https://github.com/thunderderder/shutupba/releases/download/v1.0.1/Shutupba-Android.apk) | [Java](https://github.com/thunderderder/shutupba/tree/android/app/src/main/java/top/thunderder/bizuiba) |
 
 ## Windows 记录版怎么用
 
@@ -61,7 +61,7 @@ Google 的 [MediaPipe Face Landmarker](https://developers.google.com/edge/mediap
 
 程序把两个嘴角（61、291）连成一条线，沿垂直于这条线的方向测量三处距离，减少歪头的影响。再把三个距离加权平均，除以嘴宽。这样，稍微靠近镜头，嘴唇在画面里变大了，唇缝比例也能保持相对稳定。
 
-校准时，程序会根据你自然合唇和微张时的读数设定阈值。检测时先平滑读数，再判断是否持续张开。程序根据嘴唇是否反复开合来估计说话时间。咀嚼可能被算成说话，轻声说话又可能被漏掉。
+校准时，程序会根据你自然合唇和微张时的读数设定阈值。检测时先平滑读数，再判断是否持续张开。只要唇缝持续高于触发值，嘴张得大一点或小一点都不会中断计时。只有在短时间内反复接近合唇又明显张开时，程序才会标记为「疑似说话」，暂缓提醒。咀嚼可能被算成说话，说话时嘴唇很少合拢也可能被漏掉。
 
 短暂张嘴也可能计入统计，即使还没达到提醒所需的持续时间。
 
