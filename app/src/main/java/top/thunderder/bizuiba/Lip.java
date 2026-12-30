@@ -41,18 +41,23 @@ final class Lip {
         smooth=last<0 ? gap:gap*.65+smooth*.35;
         last=t;
         recent.add(new Sample(t,gap));
-        while(recent.getFirst().at<t-2000) recent.removeFirst();
-        int direction=0, turns=0;
-        double pivot=recent.getFirst().value;
+        while(recent.getFirst().at<t-1500) recent.removeFirst();
+        // Count only transitions between near closure and a clear opening.
+        // Movement within the open range must not interrupt the hold timer.
+        double closedLimit=Math.min(2.5,threshold*.8);
+        double openLimit=Math.max(threshold+1,closedLimit+3);
+        int side=0, transitions=0;
+        long lastSwitch=-1;
         for(Sample s:recent) {
-            double change=s.value-pivot;
-            if(Math.abs(change)>=Math.max(.8,threshold*.48)){
-                int sign=change>0?1:-1;
-                if(direction!=0 && sign!=direction) turns++;
-                direction=sign; pivot=s.value;
-            } else if(change*direction>0) pivot=s.value;
+            int next=s.value<=closedLimit ? -1 : (s.value>=openLimit ? 1 : 0);
+            if(next==0 || next==side) continue;
+            if(side!=0) {
+                transitions++;
+                lastSwitch=s.at;
+            }
+            side=next;
         }
-        if(turns>=3) movingUntil=t+1100;
+        if(transitions>=4) movingUntil=lastSwitch+650;
         boolean open=smooth>=threshold*(state==OPEN?.85:1);
         state=t<movingUntil ? MOVING : (open?OPEN:CLOSED);
         if(state!=OPEN) openSince=-1;

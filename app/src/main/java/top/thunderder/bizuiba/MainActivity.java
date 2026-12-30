@@ -198,7 +198,7 @@ public final class MainActivity extends Activity {
             String state=switch(f.state()){
                 case Lip.OPEN -> "静默张嘴";
                 case Lip.CLOSED -> "自然合唇";
-                case Lip.MOVING -> "嘴形变化";
+                case Lip.MOVING -> "反复开合，疑似说话";
                 default -> "检测中";
             };
             if(stale)state="等待画面";
